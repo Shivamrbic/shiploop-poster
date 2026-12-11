@@ -5,7 +5,7 @@ Run with --dry-run to see what would be posted without contacting Instagram.
 """
 import datetime, json, os, sys, time, urllib.parse, urllib.request, urllib.error
 
-API = "https://graph.instagram.com/v26.0"
+API = "https://graph.facebook.com/v26.0"  # Meta "Unified login" system user token
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 TAGS = "#javascript #coding #programming #webdevelopment #learntocode"
 
@@ -20,6 +20,14 @@ def call(method, path, **params):
             return json.load(r)
     except urllib.error.HTTPError as e:
         raise SystemExit(f"Instagram refused the request ({e.code}): {e.read().decode()[:600]}")
+
+def account_id():
+    """The Instagram account this token was given access to."""
+    found = call("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])
+    match = [a for a in found if a.get("username") == "shiploopdev"]
+    if not match:
+        raise SystemExit(f"@shiploopdev is not assigned to this token. Found: {found}")
+    return match[0]["id"]
 
 def load(path, default):
     try:
@@ -44,7 +52,7 @@ def main():
         return print(f"Would post docs/{item['id']}.mp4\n{caption}")
 
     video_url = f"{os.environ['VIDEO_BASE_URL'].rstrip('/')}/{item['id']}.mp4"
-    user_id = call("GET", "me", fields="user_id")["user_id"]
+    user_id = account_id()
     container = call("POST", f"{user_id}/media", media_type="REELS",
                      video_url=video_url, caption=caption, share_to_feed="true")["id"]
     for _ in range(30):
