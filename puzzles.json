@@ -1,0 +1,16 @@
+[
+ {"id":"rsa-3233","code":"3233 = ? × ?","answer":"61 × 53","why":"Multiplying is easy. Factoring is hard. RSA relies on that.","js":"61*53"},
+ {"id":"typeof-null","code":"typeof null","answer":"\"object\"","why":"A very old JavaScript bug that was kept.","js":"typeof null"},
+ {"id":"float","code":"0.1 + 0.2 === 0.3","answer":"false","why":"Decimals are stored in binary, so the sum is slightly off.","js":"0.1+0.2===0.3"},
+ {"id":"map-parseint","code":"[1,2,3].map(parseInt)","answer":"[1, NaN, NaN]","why":"map passes the index, and parseInt reads it as the base.","js":"[1,2,3].map(parseInt)"},
+ {"id":"sort","code":"[10,1,5].sort()","answer":"[1, 10, 5]","why":"Without a compare function, items are sorted as text.","js":"[10,1,5].sort()"},
+ {"id":"typeof-nan","code":"typeof NaN","answer":"\"number\"","why":"Not-a-Number is still a numeric type.","js":"typeof NaN"},
+ {"id":"minus","code":"\"5\" - 2","answer":"3","why":"Minus converts the string to a number.","js":"\"5\"-2"},
+ {"id":"plus","code":"\"5\" + 2","answer":"\"52\"","why":"Plus joins text when one side is a string.","js":"\"5\"+2"},
+ {"id":"arrays","code":"[] + []","answer":"\"\"","why":"Both arrays turn into empty strings.","js":"[]+[]"},
+ {"id":"max","code":"Math.max()","answer":"-Infinity","why":"With no values, it starts from the lowest possible one.","js":"Math.max()"},
+ {"id":"reference","code":"a=[1,2]; b=a; b.push(3); a.length","answer":"3","why":"a and b point to the same array.","js":"a=[1,2]; b=a; b.push(3); a.length"},
+ {"id":"booleans","code":"true + true","answer":"2","why":"true becomes 1 in arithmetic.","js":"true+true"},
+ {"id":"reverse","code":"[...\"loop\"].reverse().join(\"\")","answer":"\"pool\"","why":"Spread splits text, reverse flips it, join rebuilds it.","js":"[...\"loop\"].reverse().join(\"\")"},
+ {"id":"typeof-array","code":"typeof []","answer":"\"object\"","why":"Arrays are objects. Use Array.isArray to check.","js":"typeof []"}
+]
